@@ -11,7 +11,11 @@
 //    - borrowedBy: string แบบไม่บังคับ (ใส่ ?) มีเมื่อถูกยืม
 //
 // ผลที่ควรเห็น: npm run typecheck ไม่มี error ใน types.ts, store.ts และ test/
+export type Status = "available" | "borrowed";
 
-export type Status = never; // TODO CP1
-
-export interface Equipment {} // TODO CP1
+export interface Equipment {
+  id: number;
+  name: string;
+  status: Status;
+  borrowedBy?: string;
+}
