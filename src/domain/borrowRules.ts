@@ -90,7 +90,6 @@ export function returnItem(items: readonly Equipment[], id: number): Equipment[]
   });
 }
 // ---------- CP4 ----------
-
 /**
  * คืน array ใหม่ที่มีอุปกรณ์ชิ้นใหม่ต่อท้าย status เป็น "available"
  * - ตัดช่องว่างหน้าหลังชื่อ (trim) ถ้าเหลือชื่อว่างให้ throw
@@ -98,22 +97,27 @@ export function returnItem(items: readonly Equipment[], id: number): Equipment[]
  *   ระวัง: items.length + 1 ได้ id ซ้ำ หลังลบรายการกลางออก
  */
 export function addItem(items: readonly Equipment[], name: string): Equipment[] {
-  const trimmedName = name.trim();
-  if (!trimmedName) {
+  const trimmed = name.trim();
+  if (!trimmed) {
     throw new Error("ชื่ออุปกรณ์ห้ามว่าง");
   }
 
   const maxId = items.reduce((max, item) => (item.id > max ? item.id : max), 0);
   const newItem: Equipment = {
     id: maxId + 1,
-    name: trimmedName,
+    name: trimmed,
     status: "available",
   };
 
   return [...items, newItem];
 }
 
-/** คืน array ใหม่ที่ไม่มีอุปกรณ์ id นี้ */
-export function removeItem(items: readonly Equipment[], id: number): Equipment[] {
+/**
+ * คืน array ใหม่ที่ไม่มีอุปกรณ์ id นี้อยู่
+ */
+export function removeItem(
+  items: readonly Equipment[],
+  id: number
+): Equipment[] {
   return items.filter((item) => item.id !== id);
 }
